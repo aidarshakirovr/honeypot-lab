@@ -1,0 +1,17 @@
+title: Чтение authorized_keys
+id: 6f1c0a10-0008-4a00-9a00-000000000008
+status: experimental
+description: >
+  Команда чтения authorized_keys (cat, less, more, head, tail) после входа.
+  В лабораторных логах Cowrie есть cat ~/.ssh/authorized_keys: атакующий
+  проверяет, что ключ записался, либо ищет уже существующие ключи (T1552.004).
+  Запись в этот файл ловит отдельное правило закрепления.
+author: Aidar Shakirov
+tags: [attack.credential-access, attack.t1552.004]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection:
+    eventid: 'cowrie.command.input'
+    input|re: '^(cat|less|more|head|tail)\b.*authorized_keys'
+  condition: selection
+level: medium

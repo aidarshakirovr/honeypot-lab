@@ -1,4 +1,4 @@
-События: 342  Сессии: 60  Алертов: 29
+События: 342  Сессии: 60  Алертов: 30
 
 События по типам:
      60  cowrie.session.connect
@@ -21,6 +21,7 @@
      1  [high    ] T1053.003                    Закрепление через cron
     17  [medium  ] T1082,T1087.001,T1057        Разведка системы после входа
      4  [critical] T1078,T1110                  Успешный вход после серии неудач (Cowrie)
+     1  [medium  ] T1552.004                    Чтение authorized_keys
 
 Алерты:
   2026-12-04T23:44:59.902468Z  [high] SSH brute force (Cowrie) :: 10 событий за 300 с
@@ -43,6 +44,7 @@
   2026-12-04T23:46:01.310821Z  [medium] Разведка системы после входа :: whoami
   2026-12-04T23:46:02.511917Z  [high] Закрепление через cron :: echo '* * * * * /tmp/x.sh' >> /etc/crontab
   2026-12-04T23:46:03.712993Z  [critical] Закрепление через authorized_keys :: echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ attacker@localhost' >> ~/.ssh/authorized_keys
+  2026-12-04T23:46:04.913168Z  [medium] Чтение authorized_keys :: cat ~/.ssh/authorized_keys
   2026-12-04T23:46:05.524392Z  [high] Загрузка файла на хост (wget/curl/файл) :: /etc/crontab
   2026-12-04T23:46:05.524616Z  [high] Загрузка файла на хост (wget/curl/файл) :: /root/.ssh/authorized_keys
   2026-12-04T23:46:05.561882Z  [critical] Успешный вход после серии неудач (Cowrie) :: вход tomcat после 56 неудач

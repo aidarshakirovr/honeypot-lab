@@ -51,6 +51,9 @@ class RealLogTests(unittest.TestCase):
     def test_chmod(self):
         self.assertEqual(self.count("Выдача прав"), 1)
 
+    def test_read_authorized_keys(self):
+        self.assertGreaterEqual(self.count("Чтение authorized_keys"), 1)
+
 
 class SyntheticTests(unittest.TestCase):
     def test_no_false_positive_on_benign(self):

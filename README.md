@@ -2,7 +2,7 @@
 
 ![ci](https://github.com/aidarshakirovr/honeypot-lab/actions/workflows/ci.yml/badge.svg)
 
-SOC-лаборатория: настоящий SSH-хонипот **Cowrie** (v3.1.10, из PyPI, в Python venv, без Docker), скрипт атак с localhost, **реальные JSON-логи** Cowrie, 7 Sigma-правил с маппингом на MITRE ATT&CK и `detect.py`, который прогоняет правила по логам и печатает отчёт с алертами.
+SOC-лаборатория: настоящий SSH-хонипот **Cowrie** (v3.1.10, из PyPI, в Python venv, без Docker), скрипт атак с localhost, **реальные JSON-логи** Cowrie, 8 Sigma-правил с маппингом на MITRE ATT&CK и `detect.py`, который прогоняет правила по логам и печатает отчёт с алертами.
 
 > Все логи получены на моей машине: Cowrie слушал только `127.0.0.1:2222`, атаки шли только с `127.0.0.1`. Внешних IP и секретов в репозитории нет. Пароли в `userdb.txt` лабораторные.
 
@@ -12,9 +12,9 @@ SOC-лаборатория: настоящий SSH-хонипот **Cowrie** (v3
 attacks/simulate_attacks.py  -> брутфорс, вход, разведка, wget/curl, crontab, authorized_keys (paramiko)
 Cowrie (127.0.0.1:2222)      -> var/log/cowrie/cowrie.json
 docs/logs/cowrie.json        -> реальный образец логов (342 события)
-sigma/*.yml                  -> 7 правил + MITRE ATT&CK теги
+sigma/*.yml                  -> 8 правил + MITRE ATT&CK теги
 detect.py                    -> прогон правил, отчёт
-tests/test_detect.py         -> 11 тестов на реальных логах
+tests/test_detect.py         -> 12 тестов на реальных логах
 docs/proof/                  -> вывод detect.py, pytest, конфиг Cowrie
 ```
 
@@ -48,9 +48,9 @@ cowrie stop                           # логи: var/log/cowrie/cowrie.json
 | Неудачных входов / успешных | 56 / 4 |
 | Введено команд | 28 |
 | Событий `file_download` | 2 |
-| Правил Sigma | **7** |
-| Алертов всего | **29** |
-| Тестов | **11, все проходят** |
+| Правил Sigma | **8** |
+| Алертов всего | **30** |
+| Тестов | **12, все проходят** |
 
 Алерты по правилам (`docs/proof/detect-output.txt`):
 
@@ -63,6 +63,7 @@ cowrie stop                           # логи: var/log/cowrie/cowrie.json
 | Закрепление через authorized_keys | 1 | critical | T1098.004 SSH Authorized Keys |
 | Разведка (uname, id, passwd, cpuinfo, ps...) | 17 | medium | T1082, T1087.001, T1057 |
 | chmod +x на файл в /tmp | 1 | medium | T1222.002 File Permissions Modification |
+| Чтение authorized_keys | 1 | medium | T1552.004 Unsecured Credentials: Private Keys |
 
 ## Формат правил
 
