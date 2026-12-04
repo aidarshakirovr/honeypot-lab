@@ -1,0 +1,16 @@
+title: Закрепление через cron
+id: 6f1c0a10-0004-4a00-9a00-000000000004
+status: experimental
+description: Запись в crontab или /etc/cron*
+author: Aidar Shakirov
+tags: [attack.persistence, attack.t1053.003]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection:
+    eventid: 'cowrie.command.input'
+    input|contains: ['/etc/crontab', '/etc/cron.', '/var/spool/cron']
+  selection_cmd:
+    eventid: 'cowrie.command.input'
+    input|re: '(^|[\s;&|])crontab\s+(-e|-r|[^-\s]\S*)'
+  condition: selection or selection_cmd
+level: high

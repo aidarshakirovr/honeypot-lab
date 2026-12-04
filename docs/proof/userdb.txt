@@ -1,0 +1,8 @@
+# lab: allowed credentials, everything else is rejected
+root:x:!root
+root:x:!123456
+root:x:!/honeypot/i
+root:x:toor
+root:x:s3cret
+root:x:qazwsx
+tomcat:x:tomcat

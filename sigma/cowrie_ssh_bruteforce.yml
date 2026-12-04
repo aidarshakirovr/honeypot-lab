@@ -1,0 +1,12 @@
+title: SSH brute force (Cowrie)
+id: 6f1c0a10-0001-4a00-9a00-000000000001
+status: experimental
+description: 10 и более неудачных входов с одного src_ip за 5 минут
+author: Aidar Shakirov
+tags: [attack.credential_access, attack.t1110.001]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection: {eventid: 'cowrie.login.failed'}
+  condition: selection
+correlation: {type: event_count, group_by: src_ip, timespan: 300, gte: 10}
+level: high

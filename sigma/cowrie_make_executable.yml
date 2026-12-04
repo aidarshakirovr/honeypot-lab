@@ -1,0 +1,13 @@
+title: Выдача прав на исполнение загруженному файлу
+id: 6f1c0a10-0007-4a00-9a00-000000000007
+status: experimental
+description: chmod +x / 777 на файл в /tmp
+author: Aidar Shakirov
+tags: [attack.execution, attack.t1222.002]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection:
+    eventid: 'cowrie.command.input'
+    input|re: 'chmod\s+(\+x|[0-7]*7[0-7]*)\s+/tmp/'
+  condition: selection
+level: medium

@@ -1,0 +1,12 @@
+title: Успешный вход после серии неудач (Cowrie)
+id: 6f1c0a10-0002-4a00-9a00-000000000002
+status: experimental
+description: Успешный вход с src_ip, у которого ранее (за 10 минут) было 5 и более неудачных попыток
+author: Aidar Shakirov
+tags: [attack.initial_access, attack.t1078, attack.credential_access, attack.t1110]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection: {eventid: 'cowrie.login.success'}
+  condition: selection
+correlation: {type: success_after_failures, group_by: src_ip, timespan: 600, failures_gte: 5}
+level: critical

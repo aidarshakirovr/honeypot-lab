@@ -1,0 +1,15 @@
+title: Закрепление через authorized_keys
+id: 6f1c0a10-0005-4a00-9a00-000000000005
+status: experimental
+description: Запись SSH-ключа в authorized_keys
+author: Aidar Shakirov
+tags: [attack.persistence, attack.t1098.004]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection:
+    eventid: 'cowrie.command.input'
+    input|contains: 'authorized_keys'
+  filter_read:
+    input|startswith: ['cat ', 'ls ', 'chmod ']
+  condition: selection and not filter_read
+level: critical

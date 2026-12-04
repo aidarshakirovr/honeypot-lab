@@ -1,0 +1,13 @@
+title: Разведка системы после входа
+id: 6f1c0a10-0006-4a00-9a00-000000000006
+status: experimental
+description: Типовые команды разведки (uname, whoami, id, /etc/passwd, cpuinfo, ps, ifconfig)
+author: Aidar Shakirov
+tags: [attack.discovery, attack.t1082, attack.t1087.001, attack.t1057]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection:
+    eventid: 'cowrie.command.input'
+    input|re: '^(uname|whoami|id|ifconfig|ps|lscpu|w|uptime|free|df)(\s|$)|/etc/passwd|/proc/cpuinfo|/etc/issue'
+  condition: selection
+level: medium

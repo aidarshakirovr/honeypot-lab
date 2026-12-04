@@ -1,0 +1,14 @@
+title: Загрузка файла на хост (wget/curl/файл)
+id: 6f1c0a10-0003-4a00-9a00-000000000003
+status: experimental
+description: Команда wget/curl/tftp или событие file_download
+author: Aidar Shakirov
+tags: [attack.command_and_control, attack.t1105]
+logsource: {product: cowrie, service: ssh}
+detection:
+  selection_event: {eventid: 'cowrie.session.file_download'}
+  selection_cmd:
+    eventid: 'cowrie.command.input'
+    input|re: '(^|[\s;&|])(wget|curl|tftp|ftpget)\s'
+  condition: selection_event or selection_cmd
+level: high
